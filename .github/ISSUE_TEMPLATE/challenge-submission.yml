@@ -1,0 +1,118 @@
+name: "🔮 Submit a challenge"
+description: "Propose a weekly R challenge for the community"
+title: "[Challenge] "
+labels: ["status: proposed", "source: community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for brewing something up! 🧪
+
+        A good challenge is small, self-contained, and teaches one idea. Please
+        skim the [guidelines](../blob/main/CONTRIBUTING.md) first — especially
+        the scope and difficulty rubric. A reviewer will take a look, maybe run
+        it, and either approve it for posting or come back with suggestions.
+
+  - type: input
+    id: title
+    attributes:
+      label: Challenge title
+      description: A short, catchy name.
+      placeholder: "e.g. Tame the recursive Fibonacci"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      description: Your best guess — a reviewer will confirm it.
+      options:
+        - "🟢 Novice — beginner-friendly, one concept"
+        - "🟡 Adept — comfortable with R, combine a few ideas"
+        - "🔴 Oracle — experienced, non-trivial logic or idioms"
+        - "Not sure — let the reviewers decide"
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: The task
+      description: >
+        State it precisely and unambiguously. Name the function to write and
+        its arguments, so a solver knows exactly what's being asked.
+      placeholder: "Write a function `fibonacci(n)` that returns the nth Fibonacci number (1-indexed) without using recursion."
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Example
+      description: An example call and its expected result.
+      placeholder: |
+        fibonacci(10)
+        #> 55
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Reference solution
+      description: >
+        A correct, self-contained solution in R. Please paste it in a code
+        block. Define every function your tests call.
+      placeholder: |
+        ```r
+        fibonacci <- function(n) {
+          a <- 0; b <- 1
+          for (i in seq_len(n)) { tmp <- a + b; a <- b; b <- tmp }
+          a
+        }
+        ```
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Checks (optional, but they help a lot)
+      description: >
+        R expressions that each evaluate to TRUE when a solution is correct.
+        These let us verify the challenge automatically. If you leave this
+        blank, a reviewer will add them.
+      render: r
+      placeholder: |
+        identical(fibonacci(1), 1)
+        identical(fibonacci(10), 55)
+
+  - type: input
+    id: packages
+    attributes:
+      label: Packages used (beyond base R)
+      description: >
+        Must be within the allowed set (see the guidelines). Leave blank for
+        base R only.
+      placeholder: "e.g. dplyr, stringr"
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before you submit
+      options:
+        - label: "It's **deterministic** — no `Sys.time()`, no unseeded `sample()`/`runif()` (or I `set.seed()` inside the solution)."
+          required: true
+        - label: "It needs **no file, network, or system access**."
+          required: true
+        - label: "It uses only **base R or the allowed packages**."
+          required: true
+        - label: "It's my own, or I have the right to share it and have credited the source."
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Hints, a nudge toward an elegant approach, context — optional.

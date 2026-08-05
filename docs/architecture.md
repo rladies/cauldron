@@ -1,0 +1,106 @@
+# How the cauldron works
+
+This document is for maintainers and reviewers. If you just want to submit a
+challenge, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## The core idea
+
+**A GitHub issue _is_ a challenge.** There is no database and no separate app.
+Everything a challenge needs — the task, an example, a reference solution, and
+the checks that prove it works — lives in one issue, and **labels track its
+state** as it moves from a rough draft to something posted in the community
+Slack.
+
+This keeps the whole pipeline transparent (anyone can see what is queued),
+gives us a free audit trail (who approved what, when), and means the same
+review flow serves both AI-drafted and community-submitted challenges.
+
+## Where challenges come from
+
+Two sources, one queue:
+
+- **Community submissions** — someone opens an issue with the
+  [challenge form](../.github/ISSUE_TEMPLATE/challenge-submission.yml). The form
+  auto-applies `status: proposed` and `source: community`.
+- **AI drafts** — [Jinx](https://github.com/rladies/jinx) drafts a challenge,
+  verifies it (see below), and opens it here as an issue labelled
+  `status: proposed` and `source: ai`. This is how we seed the queue while the
+  community habit builds; the long-term goal is that most challenges are
+  community-submitted.
+
+## The lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> proposed: community form / Jinx draft
+    proposed --> approved: reviewer approves\n(sets difficulty, checks scope)
+    proposed --> declined: reviewer declines\n(with a reason)
+    approved --> posted: Jinx posts to community Slack\n(oldest approved first)
+    declined --> [*]
+    posted --> [*]
+```
+
+Every challenge carries exactly one `status:` label, one `difficulty:` label,
+and one `source:` label. See [labels.yml](../.github/labels.yml) for the full
+set.
+
+## The human gate
+
+The `proposed -> approved` step is a **person**, always — for AI drafts and
+community submissions alike. Nothing reaches the community unreviewed. A
+reviewer opens a proposed issue and checks that it is:
+
+- in scope and genuinely about R,
+- clear and unambiguous (a solver knows exactly what is being asked),
+- fairly rated (the `difficulty:` label matches the [rubric](../CONTRIBUTING.md#difficulty-rubric)),
+- safe and reproducible (deterministic, no file/network/system access, within
+  the allowed packages).
+
+Approving is: set the right `difficulty:` label, swap `status: proposed` for
+`status: approved`. Declining is: explain what is missing in a comment and
+apply `status: declined` (the author can revise and re-open the conversation).
+
+## How Jinx uses this repo
+
+Jinx (the RLadies+ automation) does the drafting, verification, and posting.
+`cauldron` holds the challenges and the review state.
+
+- **Draft** (weekly cron): Jinx generates a candidate with Workers AI, then
+  runs a two-part safety check before it ever becomes an issue here —
+  it **executes the reference solution against its tests** in an isolated,
+  secret-free R session, and a **second AI pass** tries to prove the challenge
+  is ambiguous, unsolvable, or mis-rated. Only a challenge that survives both
+  is opened as a `status: proposed` issue (with the verification output
+  attached for the reviewer to see).
+- **Post** (weekly cron): Jinx picks the **oldest `status: approved`** issue,
+  posts it to the community Slack (difficulty badge + task + example, never the
+  solution), seeds the reaction prompts, then relabels the issue
+  `status: posted` with a link back.
+
+Community submissions get the same verification treatment during review — a
+reviewer (or Jinx, on request) can run the reference solution to confirm it
+holds up.
+
+## What a challenge contains
+
+Whether typed into the form or drafted by Jinx, a challenge is these fields:
+
+| Field | What it is |
+| --- | --- |
+| `title` | Short, catchy name |
+| `difficulty` | Novice / Adept / Oracle (see the rubric) |
+| `prompt` | The task, stated precisely — including the function name and its arguments |
+| `sample` | An example call and its expected result |
+| `solution` | A correct, self-contained reference solution |
+| `tests` | R expressions that each evaluate to `TRUE` when the solution is right |
+
+The `tests` are what make automated verification possible. Community
+submissions are encouraged to include them; if they don't, a reviewer adds them
+during triage.
+
+## Not here yet
+
+- Repo creation, labels, and these templates: **this PR / setup.**
+- Jinx draft-to-issue cron and post-from-issue cron: **jinx slices 2 & 3.**
+- Automated reaction tallies, a solutions archive, seasonal themes: **later,
+  if we want them.**

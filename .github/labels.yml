@@ -1,0 +1,56 @@
+# Label schema for the cauldron challenge queue.
+#
+# Every challenge issue carries exactly one `status:`, one `difficulty:`, and
+# one `source:` label. See docs/architecture.md for the lifecycle.
+#
+# This file is the single source of truth. Sync it to the repo with the
+# workflow in .github/workflows/sync-labels.yml, or by hand:
+#   gh label create "status: proposed" --color fbca04 --description "..."
+
+# --- Lifecycle -------------------------------------------------------------
+- name: "status: proposed"
+  color: "fbca04"
+  description: "Drafted and awaiting a reviewer's thumbs-up"
+
+- name: "status: approved"
+  color: "0e8a16"
+  description: "Reviewed and ready for Jinx to post"
+
+- name: "status: posted"
+  color: "5319e7"
+  description: "Published to the community Slack"
+
+- name: "status: declined"
+  color: "cfd3d7"
+  description: "Not going out as-is — see the comments"
+
+# --- Difficulty ------------------------------------------------------------
+- name: "difficulty: Novice"
+  color: "2da44e"
+  description: "Beginner-friendly — one concept, basic syntax"
+
+- name: "difficulty: Adept"
+  color: "d4a72c"
+  description: "Comfortable with R — combine a few ideas"
+
+- name: "difficulty: Oracle"
+  color: "d73a4a"
+  description: "Experienced — non-trivial logic, edge cases, idioms"
+
+# --- Source ----------------------------------------------------------------
+- name: "source: community"
+  color: "8256d0"
+  description: "Submitted by a community member"
+
+- name: "source: ai"
+  color: "c5def5"
+  description: "Drafted by Jinx (AI), verified, human-reviewed"
+
+# --- Helpers ---------------------------------------------------------------
+- name: "needs: tests"
+  color: "d876e3"
+  description: "Missing the machine-checkable tests used to verify it"
+
+- name: "good first challenge"
+  color: "7057ff"
+  description: "A nice, small one to start reviewing or solving"

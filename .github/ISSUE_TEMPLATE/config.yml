@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📜 Challenge guidelines
+    url: https://github.com/rladies/cauldron/blob/main/CONTRIBUTING.md
+    about: What makes a good challenge, what's in scope, and how difficulty is decided.
+  - name: 💬 Not a challenge? Ask in the community Slack
+    url: https://rladies.org
+    about: Questions and chat are best in the RLadies+ community Slack.
