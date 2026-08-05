@@ -83,20 +83,22 @@ holds up.
 
 ## What a challenge contains
 
-Whether typed into the form or drafted by Jinx, a challenge is these fields:
+Every challenge carries a `title` and a `difficulty` (Novice / Adept / Oracle).
+The rest comes in one of two shapes, depending on the source:
 
-| Field | What it is |
-| --- | --- |
-| `title` | Short, catchy name |
-| `difficulty` | Novice / Adept / Oracle (see the rubric) |
-| `prompt` | The task, stated precisely — including the function name and its arguments |
-| `sample` | An example call and its expected result |
-| `solution` | A correct, self-contained reference solution |
-| `tests` | R expressions that each evaluate to `TRUE` when the solution is right |
+- **Community submissions** state the challenge as a **reprex** — a reproducible
+  example (via the [reprex](https://reprex.tidyverse.org) package) that carries
+  the premise (setup + what to write) and the expected outcome (printed output
+  or an image) in one runnable block. A reference `solution` and `tests` are
+  optional but encouraged, and let us verify it.
+- **Jinx (AI) drafts** arrive as structured fields — `prompt`, `sample`,
+  `solution`, and `tests` — because Jinx generates and verifies them
+  programmatically (it runs `solution` against `tests` before proposing).
 
-The `tests` are what make automated verification possible. Community
-submissions are encouraged to include them; if they don't, a reviewer adds them
-during triage.
+The two coexist in the same queue; the post step renders whichever shape a
+challenge has (a reprex block, or prompt + sample). `tests` are what make
+automated verification possible — a reviewer can add them during triage if a
+submission arrives without.
 
 ## Not here yet
 
