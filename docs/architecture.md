@@ -83,20 +83,24 @@ holds up.
 
 ## What a challenge contains
 
-Whether typed into the form or drafted by Jinx, a challenge is these fields:
+Every challenge carries a `title`, a `difficulty` (Novice / Adept / Oracle),
+and — whatever the source — a **statement rendered as a reprex**: one
+reproducible block ([reprex](https://reprex.tidyverse.org)) carrying the premise
+(setup + what to write) and the expected outcome (printed output, or an image
+for visual challenges). That's the single shape everything posts in.
 
-| Field | What it is |
-| --- | --- |
-| `title` | Short, catchy name |
-| `difficulty` | Novice / Adept / Oracle (see the rubric) |
-| `prompt` | The task, stated precisely — including the function name and its arguments |
-| `sample` | An example call and its expected result |
-| `solution` | A correct, self-contained reference solution |
-| `tests` | R expressions that each evaluate to `TRUE` when the solution is right |
+- **Community submissions** provide the reprex directly (see
+  [CONTRIBUTING.md](../CONTRIBUTING.md)). A reference `solution` and `tests` are
+  optional but encouraged, and let us verify it.
+- **Jinx (AI) drafts** are generated with a hidden `solution` and `tests`, then
+  Jinx renders the statement through reprex too — so the same "well-stated,
+  runnable R" guarantee holds. It verifies the solution against the tests and
+  confirms the statement renders before proposing anything.
 
-The `tests` are what make automated verification possible. Community
-submissions are encouraged to include them; if they don't, a reviewer adds them
-during triage.
+Because both sources end up as a rendered reprex statement, the post step has
+just one shape to render. `tests` are what make automated verification
+possible — a reviewer can add them during triage if a submission arrives
+without.
 
 ## Not here yet
 

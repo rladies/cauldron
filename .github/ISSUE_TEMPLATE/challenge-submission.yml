@@ -8,17 +8,18 @@ body:
       value: |
         Thanks for brewing something up! 🧪
 
-        A good challenge is small, self-contained, and teaches one idea. Please
-        skim the [guidelines](../blob/main/CONTRIBUTING.md) first — especially
-        the scope and difficulty rubric. A reviewer will take a look, maybe run
-        it, and either approve it for posting or come back with suggestions.
+        Challenges are submitted as a **reprex** — a reproducible example made
+        with the [reprex](https://reprex.tidyverse.org) package. That keeps
+        every challenge well-stated in runnable R. The
+        [guidelines](https://github.com/rladies/cauldron/blob/main/CONTRIBUTING.md)
+        have a short walk-through, plus the scope and difficulty rules.
 
   - type: input
     id: title
     attributes:
       label: Challenge title
       description: A short, catchy name.
-      placeholder: "e.g. Tame the recursive Fibonacci"
+      placeholder: "e.g. Square the even numbers"
     validations:
       required: true
 
@@ -36,73 +37,62 @@ body:
       required: true
 
   - type: textarea
-    id: prompt
+    id: reprex
     attributes:
-      label: The task
+      label: Challenge reprex
       description: >
-        State it precisely and unambiguously. Name the function to write and
-        its arguments, so a solver knows exactly what's being asked.
-      placeholder: "Write a function `fibonacci(n)` that returns the nth Fibonacci number (1-indexed) without using recursion."
-    validations:
-      required: true
-
-  - type: textarea
-    id: sample
-    attributes:
-      label: Example
-      description: An example call and its expected result.
+        Paste the output of reprex::reprex(). It should state the premise as
+        runnable R (any setup or input, and what the solver should write) and
+        show the expected outcome — printed output, and/or a plot image for
+        visual challenges. You do NOT need to include a working solution.
       placeholder: |
-        fibonacci(10)
-        #> 55
+        Paste your rendered reprex here, e.g.:
+
+        ``` r
+        # Write square_evens(x): the squares of the even numbers in x.
+        x <- c(1, 2, 3, 4, 5, 6)
+
+        # Expected result:
+        c(4, 16, 36)
+        #> [1]  4 16 36
+        ```
     validations:
       required: true
 
   - type: textarea
     id: solution
     attributes:
-      label: Reference solution
+      label: Reference solution (optional)
       description: >
-        A correct, self-contained solution in R. Please paste it in a code
-        block. Define every function your tests call.
-      placeholder: |
-        ```r
-        fibonacci <- function(n) {
-          a <- 0; b <- 1
-          for (i in seq_len(n)) { tmp <- a + b; a <- b; b <- tmp }
-          a
-        }
-        ```
-    validations:
-      required: true
+        Optional, but it speeds up review and lets us verify the challenge.
+        Keep it out of the reprex above so it isn't spoiled.
+      render: r
 
   - type: textarea
     id: tests
     attributes:
-      label: Checks (optional, but they help a lot)
+      label: Checks (optional)
       description: >
-        R expressions that each evaluate to TRUE when a solution is correct.
-        These let us verify the challenge automatically. If you leave this
-        blank, a reviewer will add them.
+        R expressions that each evaluate to TRUE for a correct solution, e.g.
+        identical(square_evens(c(1, 2, 3, 4)), c(4, 16)). These let us verify a
+        solution automatically.
       render: r
-      placeholder: |
-        identical(fibonacci(1), 1)
-        identical(fibonacci(10), 55)
 
   - type: input
     id: packages
     attributes:
       label: Packages used (beyond base R)
-      description: >
-        Must be within the allowed set (see the guidelines). Leave blank for
-        base R only.
-      placeholder: "e.g. dplyr, stringr"
+      description: Must be within the allowed set (see the guidelines). Blank for base R only.
+      placeholder: "e.g. dplyr, ggplot2"
 
   - type: checkboxes
     id: confirmations
     attributes:
       label: Before you submit
       options:
-        - label: "It's **deterministic** — no `Sys.time()`, no unseeded `sample()`/`runif()` (or I `set.seed()` inside the solution)."
+        - label: "My reprex runs top to bottom in a fresh session."
+          required: true
+        - label: "It's **deterministic** — no `Sys.time()`, no unseeded `sample()`/`runif()`."
           required: true
         - label: "It needs **no file, network, or system access**."
           required: true
@@ -115,4 +105,4 @@ body:
     id: notes
     attributes:
       label: Anything else?
-      description: Hints, a nudge toward an elegant approach, context — optional.
+      description: Hints, context, or a nudge toward an elegant approach — optional.

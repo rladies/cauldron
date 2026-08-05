@@ -86,21 +86,63 @@ Non-trivial logic or genuinely R-idiomatic cleverness. Experienced R users.
   expression evaluator, a vectorised sliding-window, a puzzle with sharp
   corner cases.
 
-## Verifying a challenge
+## Write your challenge as a reprex
 
-Every challenge ships with **tests** — R expressions that each return `TRUE`
-when a solution is correct (e.g. `identical(fibonacci(10), 55)`). These let us
-_run_ the reference solution and confirm it actually works before anything goes
-out.
+Challenges are submitted as a **reprex** — a reproducible example made with the
+[reprex](https://reprex.tidyverse.org) package. Writing it this way guarantees
+your challenge is well-stated in runnable R, with no ambiguous, prose-only
+puzzles.
 
-If you submit without tests, that's okay — a reviewer will add them. But
-including a couple yourself makes review faster and your challenge stronger.
+Your reprex needs two things:
+
+1. **The premise** — any setup or input data, and a clear statement (as a
+   comment) of what the solver should write: name the function and its
+   arguments.
+2. **The expected outcome** — what a correct solution should produce, shown as
+   printed output (or a plot/image for visual challenges).
+
+You do **not** need to include a working solution — that's what solvers are
+for. If you have one, pop it in the optional _reference solution_ field so it
+doesn't spoil the reprex.
+
+Write it and run `reprex()`:
+
+```r
+library(reprex)
+reprex({
+  # Write square_evens(x): the squares of the even numbers in x.
+  x <- c(1, 2, 3, 4, 5, 6)
+  # Expected result:
+  c(4, 16, 36)
+})
+```
+
+It runs your code in a fresh session and copies a tidy, rendered version to
+your clipboard — ready to paste straight into the form:
+
+```r
+# Write square_evens(x): the squares of the even numbers in x.
+x <- c(1, 2, 3, 4, 5, 6)
+# Expected result:
+c(4, 16, 36)
+#> [1]  4 16 36
+```
+
+**Adding a check or two** — R expressions that are `TRUE` for a correct
+solution, like `identical(square_evens(c(1, 2, 3, 4)), c(4, 16))` — lets us run
+a solution and confirm it works. Optional, but it makes review faster and your
+challenge stronger.
+
+**Visual challenges** ("recreate this plot"): put the input data in the reprex,
+and attach the target plot as an _image_ (drag it into the issue). The plotting
+code is the answer, so keep it to yourself, or drop it in the reference-solution
+field.
 
 ## How to submit
 
-Open the [challenge form](https://github.com/rladies/cauldron/issues/new?template=challenge-submission.yml)
-and fill it in: title, difficulty, the task, an example, your reference
-solution, and (ideally) a test or two.
+Open the [challenge form](https://github.com/rladies/cauldron/issues/new?template=challenge-submission.yml),
+give it a title and difficulty, and paste your reprex. Optionally add a
+reference solution and a check or two.
 
 ## What happens next
 
