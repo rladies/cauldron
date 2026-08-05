@@ -83,22 +83,24 @@ holds up.
 
 ## What a challenge contains
 
-Every challenge carries a `title` and a `difficulty` (Novice / Adept / Oracle).
-The rest comes in one of two shapes, depending on the source:
+Every challenge carries a `title`, a `difficulty` (Novice / Adept / Oracle),
+and — whatever the source — a **statement rendered as a reprex**: one
+reproducible block ([reprex](https://reprex.tidyverse.org)) carrying the premise
+(setup + what to write) and the expected outcome (printed output, or an image
+for visual challenges). That's the single shape everything posts in.
 
-- **Community submissions** state the challenge as a **reprex** — a reproducible
-  example (via the [reprex](https://reprex.tidyverse.org) package) that carries
-  the premise (setup + what to write) and the expected outcome (printed output
-  or an image) in one runnable block. A reference `solution` and `tests` are
+- **Community submissions** provide the reprex directly (see
+  [CONTRIBUTING.md](../CONTRIBUTING.md)). A reference `solution` and `tests` are
   optional but encouraged, and let us verify it.
-- **Jinx (AI) drafts** arrive as structured fields — `prompt`, `sample`,
-  `solution`, and `tests` — because Jinx generates and verifies them
-  programmatically (it runs `solution` against `tests` before proposing).
+- **Jinx (AI) drafts** are generated with a hidden `solution` and `tests`, then
+  Jinx renders the statement through reprex too — so the same "well-stated,
+  runnable R" guarantee holds. It verifies the solution against the tests and
+  confirms the statement renders before proposing anything.
 
-The two coexist in the same queue; the post step renders whichever shape a
-challenge has (a reprex block, or prompt + sample). `tests` are what make
-automated verification possible — a reviewer can add them during triage if a
-submission arrives without.
+Because both sources end up as a rendered reprex statement, the post step has
+just one shape to render. `tests` are what make automated verification
+possible — a reviewer can add them during triage if a submission arrives
+without.
 
 ## Not here yet
 
